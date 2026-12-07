@@ -41,7 +41,10 @@ export async function listLeads(
 
 export async function getLead(req: Request, res: Response, next: NextFunction) {
   try {
-    const lead = await Lead.findByPk(req.params.id);
+    const id = req.params.id;
+    if (typeof id !== "string")
+      return res.status(400).json({ success: false, message: "Invalid lead ID." });
+    const lead = await Lead.findByPk(id);
     if (!lead)
       return res
         .status(404)
