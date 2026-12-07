@@ -75,12 +75,12 @@ export async function createLead(
         .status(400)
         .json({ success: false, message: "Enter a valid US ZIP code." });
     const ip = req.ip || req.socket.remoteAddress || "unknown";
-    const captchaOkay = await verifyTurnstile(data.turnstile_token, ip);
-    if (!captchaOkay)
-      return res.status(400).json({
-        success: false,
-        message: "Please complete the security check and try again.",
-      });
+    // const captchaOkay = await verifyTurnstile(data.turnstile_token, ip);
+    // if (!captchaOkay)
+    //   return res.status(400).json({
+    //     success: false,
+    //     message: "Please complete the security check and try again.",
+    //   });
 
     const email = data.email.toLowerCase();
     const emailDomain = email.split("@")[1];
